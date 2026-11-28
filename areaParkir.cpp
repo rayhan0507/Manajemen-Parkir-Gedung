@@ -25,11 +25,11 @@ adrParkir allocateParkir(int kodeArea, int lantai , string jenisKendaraan,int no
 void displayParent(listParkir L) {
     adrParkir Q = L.first;
     while (Q != nullptr) {
-        cout << "kode area: " << P->info.kodeArea << endl;
-        cout << "lantai: " << P->info.lantai << endl;
-        cout << "jenis kendaraan: " P->info.jenisKendaraan << endl;
-        cout << "nomor tiket: " << P->info.nomorTiket << endl;
-        cout << "tarif: " << P->info.tarif << endl;
+        cout << "kode area: " << Q->info.kodeArea << endl;
+        cout << "lantai: " << Q->info.lantai << endl;
+        cout << "jenis kendaraan: " << Q->info.jenisKendaraan << endl;
+        cout << "nomor tiket: " << Q->info.nomorTiket << endl;
+        cout << "tarif: " << Q->info.tarif << endl;
         cout << (Q->next != nullptr ? ", " : "");
     }
 }
