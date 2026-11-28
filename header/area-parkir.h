@@ -28,7 +28,7 @@ struct listParkir {
 };
 
 void createListParkir(listParkir &L);
-adrParkir allocateParkir(parkir data);
+adrParkir allocateParkir(int kodeArea, int lantai , string jenisKendaraan,int nomorTiket, int tarif);
 void displayParent(listParkir L);
 adrParkir searchParkir(listParkir L, int kodeArea);
 int sisaSlotArea(listParkir L);
