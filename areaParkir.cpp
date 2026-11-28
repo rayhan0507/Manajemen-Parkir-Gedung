@@ -37,3 +37,23 @@ void displayParent(listParkir L) {
 adrParkir searchParkir(listParkir L, int kodeArea) {
     // pakai binary search tree
 }
+
+adrKendaraan findKendaraanArea(adrParkir P, string platNomor) {
+    adrKendaraan q = P->firstKendaraan;
+    while (q != nullptr) {
+        if (q->info.platNomor == platNomor) {
+            return q;
+        }
+    }
+    return nullptr;
+}
+
+int jumlahKendaraanArea(adrParkir P) {
+    adrKendaraan q = P->firstKendaraan;
+    int jumlah;
+    while (q != nullptr) {
+        jumlah++
+        q = q->next;
+    }
+    return jumlah;
+}
