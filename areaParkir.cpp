@@ -33,3 +33,7 @@ void displayParent(listParkir L) {
         cout << (Q->next != nullptr ? ", " : "");
     }
 }
+
+adrParkir searchParkir(listParkir L, int kodeArea) {
+    // pakai binary search tree
+}
