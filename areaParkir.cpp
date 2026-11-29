@@ -16,6 +16,7 @@ adrParkir allocateParkir(int kodeArea, int lantai , string jenisKendaraan,int no
     P->info.jenisKendaraan = jenisKendaraan;
     P->info.nomorTiket = nomorTiket;
     P->info.tarif = tarif;
+    P->info.riwayatTerisi = 0;
     P->next = nullptr;
     P->prev = nullptr;
     P->firstKendaraan = nullptr;
@@ -25,35 +26,15 @@ adrParkir allocateParkir(int kodeArea, int lantai , string jenisKendaraan,int no
 void displayParent(listParkir L) {
     adrParkir Q = L.first;
     while (Q != nullptr) {
-        cout << "kode area: " << Q->info.kodeArea << endl;
-        cout << "lantai: " << Q->info.lantai << endl;
-        cout << "jenis kendaraan: " << Q->info.jenisKendaraan << endl;
-        cout << "nomor tiket: " << Q->info.nomorTiket << endl;
-        cout << "tarif: " << Q->info.tarif << endl;
+        cout << "kode area: " << P->info.kodeArea << endl;
+        cout << "lantai: " << P->info.lantai << endl;
+        cout << "jenis kendaraan: " P->info.jenisKendaraan << endl;
+        cout << "nomor tiket: " << P->info.nomorTiket << endl;
+        cout << "tarif: " << P->info.tarif << endl;
         cout << (Q->next != nullptr ? ", " : "");
     }
 }
 
 adrParkir searchParkir(listParkir L, int kodeArea) {
     // pakai binary search tree
-}
-
-adrKendaraan findKendaraanArea(adrParkir P, string platNomor) {
-    adrKendaraan q = P->firstKendaraan;
-    while (q != nullptr) {
-        if (q->info.platNomor == platNomor) {
-            return q;
-        }
-    }
-    return nullptr;
-}
-
-int jumlahKendaraanArea(adrParkir P) {
-    adrKendaraan q = P->firstKendaraan;
-    int jumlah;
-    while (q != nullptr) {
-        jumlah++
-        q = q->next;
-    }
-    return jumlah;
 }

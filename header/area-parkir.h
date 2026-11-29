@@ -13,6 +13,7 @@ struct parkir {
     string jenisKendaraan;
     int nomorTiket;
     int tarif;
+    int riwayatTerisi;
 };
 
 struct areaParkir {
