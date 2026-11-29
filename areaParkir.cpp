@@ -38,3 +38,7 @@ void displayParent(listParkir L) {
 adrParkir searchParkir(listParkir L, int kodeArea) {
     // pakai binary search tree
 }
+
+adrKendaraan findArea(adrParkir P, string platNomor) {
+    // pakai binary search tree
+}
