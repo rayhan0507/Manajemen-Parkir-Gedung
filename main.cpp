@@ -4,6 +4,9 @@ using namespace std;
 
 int main()
 {
-    cout << "Hello world!" << endl;
+    listParkir L;
+    createListParkir(L);
+
+
     return 0;
 }

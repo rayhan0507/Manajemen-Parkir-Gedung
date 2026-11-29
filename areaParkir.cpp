@@ -16,6 +16,7 @@ adrParkir allocateParkir(int kodeArea, int lantai , string jenisKendaraan,int no
     P->info.jenisKendaraan = jenisKendaraan;
     P->info.nomorTiket = nomorTiket;
     P->info.tarif = tarif;
+    P->info.riwayatTerisi = 0;
     P->next = nullptr;
     P->prev = nullptr;
     P->firstKendaraan = nullptr;
@@ -37,3 +38,4 @@ void displayParent(listParkir L) {
 adrParkir searchParkir(listParkir L, int kodeArea) {
     // pakai binary search tree
 }
+
