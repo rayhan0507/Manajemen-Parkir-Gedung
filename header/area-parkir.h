@@ -40,6 +40,6 @@ int totalPendapatanParkir(listParkir L);
 void insertKendaraanToArea(adrParkir &P, adrKendaraan K);
 void deleteKendaraanFromArea(adrParkir &P, adrKendaraan &K);
 adrKendaraan findArea(adrParkir P, string platNomor);
-int jumlahAreaTerisi(adrParkir P);
+int jumlahAreaTerisi(listParkir &L);
 
 #endif

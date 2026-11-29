@@ -40,6 +40,17 @@ adrParkir searchParkir(listParkir L, int kodeArea) {
     // pakai binary search tree
 }
 
-adrKendaraan findArea(adrParkir P, string platNomor) {
+adrParkir findArea(adrParkir P, string platNomor) {
     // pakai binary search tree
+}
+
+int jumlahAreaTerisi(listParkir &L) {
+    adrParkir = Q;
+    int total = 0;
+    while (Q != nullptr) {
+        if (Q->info.currentUse == true) {
+            total++;
+        }
+    }
+    return total;
 }
