@@ -14,6 +14,7 @@ struct parkir {
     int nomorTiket;
     int tarif;
     int riwayatTerisi;
+    bool currentUse;
 };
 
 struct areaParkir {

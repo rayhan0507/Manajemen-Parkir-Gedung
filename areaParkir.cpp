@@ -17,6 +17,7 @@ adrParkir allocateParkir(int kodeArea, int lantai , string jenisKendaraan,int no
     P->info.nomorTiket = nomorTiket;
     P->info.tarif = tarif;
     P->info.riwayatTerisi = 0;
+    P->info.currentUse = false;
     P->next = nullptr;
     P->prev = nullptr;
     P->firstKendaraan = nullptr;
