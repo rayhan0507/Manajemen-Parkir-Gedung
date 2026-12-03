@@ -109,7 +109,7 @@ cd Manajemen-Parkir-Gedung
 Compile menggunakan GCC:
 
 ```bash
-g++ -std=c++17 main.cpp -o parkir
+g++ -std=c++17 main.cpp areaParkir.cpp kendaraan.cpp tiket.cpp -o parkir
 ```
 
 Run:

@@ -3,17 +3,18 @@
 void createListKendaraan(listKendaraan &L) {
     L.first = NULL;
     L.last = NULL;
-};
+}
 
-adrKendaraan alokasiKendaraan(infoKendaraan data) {
+adrKendaraan allocateKendaraan(infoKendaraan data) {
     adrKendaraan P = new kendaraan;
     P->info = data;
     P->next = NULL;
     P->prev = NULL;
     return P;
-};
+}
 
 void insertLastKendaraan(listKendaraan &L, adrKendaraan P) {
+    if (P == NULL) return;
     if (L.first == NULL) {
         L.first = P;
         L.last = P;
@@ -21,8 +22,8 @@ void insertLastKendaraan(listKendaraan &L, adrKendaraan P) {
         P->prev = L.last;
         L.last->next = P;
         L.last = P;
-    };
-};
+    }
+}
 
 void deleteFirstKendaraan(listKendaraan &L, adrKendaraan &P) {
     if (L.first == NULL) {
@@ -36,8 +37,8 @@ void deleteFirstKendaraan(listKendaraan &L, adrKendaraan &P) {
         L.first = L.first->next;
         L.first->prev = NULL;
         P->next = NULL;
-    };
-};
+    }
+}
 
 void deleteLastKendaraan(listKendaraan &L, adrKendaraan &P) {
     if (L.first == NULL) {
@@ -51,8 +52,8 @@ void deleteLastKendaraan(listKendaraan &L, adrKendaraan &P) {
         L.last = L.last->prev;
         L.last->next = NULL;
         P->prev = NULL;
-    };
-};
+    }
+}
 
 void deleteAfterKendaraan(listKendaraan &L, adrKendaraan Prec, adrKendaraan &P) {
     if (Prec == NULL || Prec->next == NULL) {
@@ -65,32 +66,30 @@ void deleteAfterKendaraan(listKendaraan &L, adrKendaraan Prec, adrKendaraan &P) 
         P->next->prev = Prec;
         P->next = NULL;
         P->prev = NULL;
-    };
-};
+    }
+}
 
 adrKendaraan findKendaraan(listKendaraan L, string platNomor) {
     adrKendaraan P = L.first;
-    adrKendaraan ketemu = NULL;
 
-    while (P != NULL && ketemu == NULL) {
+    while (P != NULL) {
         if (P->info.platNomor == platNomor) {
-            ketemu = P;
-        };
+            return P;
+        }
         P = P->next;
-    };
-
-    return ketemu;
-};
+    }
+    return NULL;
+}
 
 void showKendaraan(listKendaraan L) {
     adrKendaraan P = L.first;
 
     while (P != NULL) {
         cout << "Plat Nomor : " << P->info.platNomor << endl;
-        cout << "Jenis      : " << P->info.jenis << endl;
-        cout << "Jam Masuk : " << P->info.jamMasuk << endl;
+        cout << "Jenis      : " << P->info.jenisKendaraan << endl;
+        cout << "Jam Masuk  : " << P->info.jamMasuk << endl;
         cout << "No. Tiket  : " << P->info.nomorTiket << endl;
         cout << "------------------------" << endl;
         P = P->next;
-    };
-};
+    }
+}
