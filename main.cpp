@@ -7,13 +7,25 @@ int main()
     listParkir L;
     createListParkir(L);
 
-    jumlahAreaParkir = 0;
+    int jumlahAreaParkir = 0;
+    cout << "Jumlah area parkir: ";
     cin >> jumlahAreaParkir;
+    if (jumlahAreaParkir <= 0) return 0;
 
-    int i = 0;
-    while (i < jumlahAreaParkir) {
-        //
+    for (int i = 0; i < jumlahAreaParkir; i++) {
+        int kodeArea, lantai, kapasitasSlot;
+        string jenisKendaraan;
+        cout << "Kode area: ";
+        cin >> kodeArea;
+        cout << "Lantai: ";
+        cin >> lantai;
+        cout << "Jenis kendaraan: ";
+        cin >> jenisKendaraan;
+        cout << "Kapasitas slot: ";
+        cin >> kapasitasSlot;
+        insertLastParkir(L, allocateParkir(kodeArea, lantai, jenisKendaraan, kapasitasSlot));
     }
 
+    displayParent(L);
     return 0;
 }

@@ -33,6 +33,9 @@
 			<Add option="-fexceptions" />
 		</Compiler>
 		<Unit filename="main.cpp" />
+		<Unit filename="areaParkir.cpp" />
+		<Unit filename="kendaraan.cpp" />
+		<Unit filename="tiket.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

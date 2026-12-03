@@ -11,17 +11,14 @@ struct parkir {
     int kodeArea;
     int lantai;
     string jenisKendaraan;
-    int nomorTiket;
-    int tarif;
-    int riwayatTerisi;
-    bool currentUse;
+    int kapasitasSlot;
 };
 
 struct areaParkir {
     parkir info;
     adrParkir next;
     adrParkir prev;
-    adrKendaraan firstKendaraan;
+    listKendaraan kendaraan;
 };
 
 struct listParkir {
@@ -30,16 +27,17 @@ struct listParkir {
 };
 
 void createListParkir(listParkir &L);
-adrParkir allocateParkir(int kodeArea, int lantai , string jenisKendaraan,int nomorTiket, int tarif);
+adrParkir allocateParkir(int kodeArea, int lantai, string jenisKendaraan, int kapasitasSlot);
+void insertLastParkir(listParkir &L, adrParkir P);
 void displayParent(listParkir L);
 adrParkir searchParkir(listParkir L, int kodeArea);
-int sisaSlotArea(listParkir L);
-int areaPalingTerisi(listParkir L);
-int totalPendapatanParkir(listParkir L);
+int jumlahKendaraanArea(adrParkir P);
+int sisaSlotArea(adrParkir P);
+adrParkir areaPalingTerisi(listParkir L);
+int jumlahAreaTerisi(listParkir L);
 
-void insertKendaraanToArea(adrParkir &P, adrKendaraan K);
-void deleteKendaraanFromArea(adrParkir &P, adrKendaraan &K);
-adrKendaraan findArea(adrParkir P, string platNomor);
-int jumlahAreaTerisi(listParkir &L);
+bool insertKendaraanToArea(adrParkir &P, adrKendaraan K);
+bool deleteKendaraanFromArea(adrParkir &P, adrKendaraan &K);
+adrKendaraan findKendaraanInArea(adrParkir P, string platNomor);
 
 #endif

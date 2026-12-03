@@ -10,7 +10,7 @@ typedef struct kendaraan *adrKendaraan;
 
 struct infoKendaraan {
     string platNomor;
-    string jenis;
+    string jenisKendaraan;
     int jamMasuk;
     int nomorTiket;
 };
@@ -26,7 +26,7 @@ struct listKendaraan {
     adrKendaraan last;
 };
 
-void createlistKendaraan(listKendaraan &L);
+void createListKendaraan(listKendaraan &L);
 adrKendaraan allocateKendaraan(infoKendaraan data);
 void insertLastKendaraan(listKendaraan &L, adrKendaraan p);
 void deleteFirstKendaraan(listKendaraan &L, adrKendaraan &p);
