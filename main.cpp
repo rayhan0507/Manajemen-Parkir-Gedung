@@ -1,8 +1,25 @@
 #include <iostream>
+#include <limits>
+#include <cstdlib>
 #include "header/area-parkir.h"
 #include "header/tiket.h"
 
 using namespace std;
+
+int bacaInt() {
+    int x;
+    cin >> x;
+    while (!cin) {
+        if(cin.eof()) {
+            exit(0);
+        }
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Input harus berupa angka. Coba lagi: ";
+        cin >> x;
+    }
+    return x;
+}
 
 int main()
 {
@@ -12,8 +29,7 @@ int main()
     adrTiket root = nullptr;
     int nomorTiketBerikut = 1;
     int pilihan = -1;
-
-    // shortcut: tanpa clear/ignore, input non-angka membuat cin gagal dan menu berhenti.
+    
     while (pilihan != 0) {
         cout << "\n===== MENU MANAJEMEN PARKIR =====" << endl;
         cout << "1. Tambah area parkir" << endl;
@@ -33,7 +49,7 @@ int main()
         cout << "15. Total pendapatan" << endl;
         cout << "0. Keluar" << endl;
         cout << "Pilihan: ";
-        cin >> pilihan;
+        pilihan = bacaInt();
 
         if (pilihan == 0) {
             cout << "Keluar dari program." << endl;
@@ -42,13 +58,13 @@ int main()
             string jenisKendaraan;
 
             cout << "Kode area: ";
-            cin >> kodeArea;
+            kodeArea = bacaInt();
             cout << "Lantai: ";
-            cin >> lantai;
+            lantai = bacaInt();
             cout << "Jenis kendaraan (Motor/Mobil): ";
             cin >> jenisKendaraan;
             cout << "Kapasitas slot: ";
-            cin >> kapasitasSlot;
+            kapasitasSlot = bacaInt();
 
             if (searchParkir(L, kodeArea) != nullptr) {
                 cout << "Kode area sudah dipakai." << endl;
@@ -62,7 +78,7 @@ int main()
             int kodeArea = 0;
 
             cout << "Kode area yang dihapus: ";
-            cin >> kodeArea;
+            kodeArea = bacaInt();
 
             if (searchParkir(L, kodeArea) == nullptr) {
                 cout << "Area tidak ditemukan." << endl;
@@ -76,7 +92,7 @@ int main()
             cout << "1. Parent beserta child" << endl;
             cout << "2. Child beserta parent" << endl;
             cout << "Pilih tampilan: ";
-            cin >> jenisTampilan;
+            jenisTampilan = bacaInt();
 
             if (jenisTampilan == 1) {
                 displayParent(L);
@@ -89,7 +105,7 @@ int main()
             int kodeArea = 0;
 
             cout << "Kode area yang dicari: ";
-            cin >> kodeArea;
+            kodeArea = bacaInt();
 
             adrParkir P = searchParkir(L, kodeArea);
 
@@ -108,13 +124,13 @@ int main()
             string platNomor, jenisKendaraan;
 
             cout << "Kode area: ";
-            cin >> kodeArea;
+            kodeArea = bacaInt();
             cout << "Plat nomor: ";
             cin >> platNomor;
             cout << "Jenis kendaraan: ";
             cin >> jenisKendaraan;
             cout << "Jam masuk (HHMM, contoh 0930): ";
-            cin >> jamMasuk;
+            jamMasuk = bacaInt();
 
             adrParkir P = searchParkir(L, kodeArea);
 
@@ -146,9 +162,9 @@ int main()
             int nomorTiket = 0, jamKeluar = 0;
 
             cout << "Nomor tiket: ";
-            cin >> nomorTiket;
+            nomorTiket = bacaInt();
             cout << "Jam keluar (HHMM, contoh 1030): ";
-            cin >> jamKeluar;
+            jamKeluar = bacaInt();
 
             adrTiket T = searchTiket(root, nomorTiket);
 
@@ -208,7 +224,7 @@ int main()
             string platNomor;
 
             cout << "Kode area: ";
-            cin >> kodeArea;
+            kodeArea = bacaInt();
             cout << "Plat nomor: ";
             cin >> platNomor;
 
@@ -233,7 +249,7 @@ int main()
             string platNomor;
 
             cout << "Kode area: ";
-            cin >> kodeArea;
+            kodeArea = bacaInt();
             cout << "Plat nomor: ";
             cin >> platNomor;
 
@@ -274,7 +290,7 @@ int main()
             int nomorTiket = 0;
 
             cout << "Nomor tiket: ";
-            cin >> nomorTiket;
+            nomorTiket = bacaInt();
 
             adrTiket T = searchTiket(root, nomorTiket);
 
@@ -288,7 +304,11 @@ int main()
                 cout << "Plat nomor  : " << T->platNomor << endl;
                 cout << "Kode area   : " << T->kodeArea << endl;
                 cout << "Jam masuk   : " << T->jamMasuk << endl;
-                cout << "Jam keluar  : " << T->jamKeluar << endl;
+                if (T->jamKeluar == -1) {
+                    cout << "Jam Keluar  : Belum Keluar" << endl;
+                } else {
+                    cout << "Jam keluar  : " << T->jamKeluar << endl;
+                }
                 cout << "Tarif       : " << T->tarif << endl;
 
                 if (P == nullptr) {
@@ -313,8 +333,7 @@ int main()
             cout << "2. Pre-order" << endl;
             cout << "3. Post-order" << endl;
             cout << "Pilih traversal: ";
-            cin >> jenisTraversal;
-
+            jenisTraversal = bacaInt();
             if (root == nullptr) {
                 cout << "BST tiket masih kosong." << endl;
             } else if (jenisTraversal == 1) {
@@ -359,9 +378,9 @@ int main()
             int dari = 0, sampai = 0;
 
             cout << "Dari nomor tiket: ";
-            cin >> dari;
+            dari = bacaInt();
             cout << "Sampai nomor tiket: ";
-            cin >> sampai;
+            sampai = bacaInt();
 
             if (dari > sampai) {
                 cout << "Rentang tidak valid." << endl;
